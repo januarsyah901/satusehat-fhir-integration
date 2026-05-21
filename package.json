@@ -1,0 +1,25 @@
+{
+  "name": "satusehat-integration",
+  "version": "1.0.0",
+  "description": "SATUSEHAT FHIR R4 Integration with Premium Web UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "satusehat",
+    "fhir",
+    "kemenkes",
+    "oauth2",
+    "encounter"
+  ],
+  "author": "Antigravity for Bang Jan",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

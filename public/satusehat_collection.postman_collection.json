@@ -1,0 +1,344 @@
+{
+	"info": {
+		"_postman_id": "893c5c9a-8a58-4fd7-9bf4-bd4b321cf759",
+		"name": "SATUSEHAT FHIR R4 Integration Hub Flow",
+		"description": "Koleksi request API untuk alur integrasi SATUSEHAT Kemenkes standar FHIR R4 (Sandbox Environment) yang dilakukan secara berurutan:\n1. Otentikasi OAuth2\n2. Pencarian NIK Pasien & NIK Dokter\n3. Pembuatan Resource Location\n4. Pembuatan Resource Encounter (Pendaftaran Kunjungan arrived + AMB)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. OAuth2 Authenticate",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"if (jsonData.access_token) {",
+							"    pm.globals.set(\"access_token\", jsonData.access_token);",
+							"    console.log(\"Access Token successfully stored in Globals:\", jsonData.access_token);",
+							"    pm.test(\"Token acquired successfully\", function () {",
+							"        pm.expect(jsonData.access_token).to.be.a('string');",
+							"    });",
+							"} else {",
+							"    console.error(\"Auth failed: Token not found in response!\");",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "client_id",
+							"value": "{{client_id}}",
+							"description": "Didapatkan dari portal SATUSEHAT SDM/Fasyankes Sandbox",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "{{client_secret}}",
+							"description": "Didapatkan dari portal SATUSEHAT SDM/Fasyankes Sandbox",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{auth_url}}/accesstoken",
+					"host": [
+						"{{auth_url}}"
+					],
+					"path": [
+						"accesstoken"
+					]
+				},
+				"description": "Melakukan pertukaran kredensial client_id dan client_secret untuk mendapatkan Access Token SATUSEHAT. Token ini berlaku selama 60 menit."
+			},
+			"response": []
+		},
+		{
+			"name": "2a. Get Patient by NIK",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"pm.test(\"Patient found in Bundle\", function () {",
+							"    pm.expect(jsonData.resourceType).to.equal(\"Bundle\");",
+							"    pm.expect(jsonData.total).to.be.above(0);",
+							"    pm.expect(jsonData.entry[0].resource.id).to.be.a('string');",
+							"});",
+							"",
+							"if (jsonData.entry && jsonData.entry.length > 0) {",
+							"    var patientIhs = jsonData.entry[0].resource.id;",
+							"    pm.globals.set(\"patient_ihs\", patientIhs);",
+							"    console.log(\"Patient IHS Number stored in Globals:\", patientIhs);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{fhir_url}}/Patient?identifier=https://fhir.kemkes.go.id/id/nik|{{patient_nik}}",
+					"host": [
+						"{{fhir_url}}"
+					],
+					"path": [
+						"Patient"
+					],
+					"query": [
+						{
+							"key": "identifier",
+							"value": "https://fhir.kemkes.go.id/id/nik|{{patient_nik}}"
+						}
+					]
+				},
+				"description": "Mendapatkan nomor IHS Pasien berdasarkan data NIK Kependudukan yang didaftarkan pada server Kemenkes SATUSEHAT."
+			},
+			"response": []
+		},
+		{
+			"name": "2b. Get Practitioner by NIK",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"pm.test(\"Practitioner found in Bundle\", function () {",
+							"    pm.expect(jsonData.resourceType).to.equal(\"Bundle\");",
+							"    pm.expect(jsonData.total).to.be.above(0);",
+							"    pm.expect(jsonData.entry[0].resource.id).to.be.a('string');",
+							"});",
+							"",
+							"if (jsonData.entry && jsonData.entry.length > 0) {",
+							"    var practitionerIhs = jsonData.entry[0].resource.id;",
+							"    pm.globals.set(\"practitioner_ihs\", practitionerIhs);",
+							"    console.log(\"Practitioner IHS Number stored in Globals:\", practitionerIhs);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{fhir_url}}/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|{{practitioner_nik}}",
+					"host": [
+						"{{fhir_url}}"
+					],
+					"path": [
+						"Practitioner"
+					],
+					"query": [
+						{
+							"key": "identifier",
+							"value": "https://fhir.kemkes.go.id/id/nik|{{practitioner_nik}}"
+						}
+					]
+				},
+				"description": "Mendapatkan nomor IHS Dokter (Practitioner) berdasarkan NIK Kependudukan untuk dilampirkan sebagai penanggung jawab/performer utama kunjungan."
+			},
+			"response": []
+		},
+		{
+			"name": "3. POST Location (Poli Umum)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"pm.test(\"Location created successfully\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+							"    pm.expect(jsonData.id).to.be.a('string');",
+							"});",
+							"",
+							"if (jsonData.id) {",
+							"    pm.globals.set(\"location_id\", jsonData.id);",
+							"    console.log(\"Created Location ID stored in Globals:\", jsonData.id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resourceType\": \"Location\",\n  \"status\": \"active\",\n  \"name\": \"Ruang Poli Umum\",\n  \"description\": \"Ruangan Poliklinik Pelayanan Umum Fasyankes\",\n  \"mode\": \"instance\",\n  \"identifier\": [\n    {\n      \"system\": \"http://sys-ids.kemkes.go.id/location/{{organization_id}}\",\n      \"value\": \"Poliklinik-Umum-001\"\n    }\n  ],\n  \"type\": [\n    {\n      \"coding\": [\n        {\n          \"system\": \"http://terminology.hl7.org/CodeSystem/v3-RoleCode\",\n          \"code\": \"R\",\n          \"display\": \"Room\"\n        }\n      ]\n    }\n  ],\n  \"physicalType\": {\n    \"coding\": [\n      {\n        \"system\": \"http://terminology.hl7.org/CodeSystem/location-physical-type\",\n        \"code\": \"ro\",\n        \"display\": \"Room\"\n      }\n    ]\n  },\n  \"managingOrganization\": {\n    \"reference\": \"Organization/{{organization_id}}\"\n  }\n}"
+				},
+				"url": {
+					"raw": "{{fhir_url}}/Location",
+					"host": [
+						"{{fhir_url}}"
+					],
+					"path": [
+						"Location"
+					]
+				},
+				"description": "Membuat resource Location baru (\"Ruang Poli Umum\") yang dikelola oleh Organization milik Fasyankes Anda."
+			},
+			"response": []
+		},
+		{
+			"name": "4. POST Encounter (Registration arrived)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();",
+							"pm.test(\"Encounter Created successfully\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+							"    pm.expect(jsonData.id).to.be.a('string');",
+							"    pm.expect(jsonData.status).to.equal(\"arrived\");",
+							"});",
+							"",
+							"if (jsonData.id) {",
+							"    pm.globals.set(\"encounter_id\", jsonData.id);",
+							"    console.log(\"Created Encounter ID (Bukti Sukses) stored in Globals:\", jsonData.id);",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{access_token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"resourceType\": \"Encounter\",\n  \"status\": \"arrived\",\n  \"class\": {\n    \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\",\n    \"code\": \"AMB\",\n    \"display\": \"ambulatory\"\n  },\n  \"subject\": {\n    \"reference\": \"Patient/{{patient_ihs}}\",\n    \"display\": \"Pasien Dummy SATUSEHAT\"\n  },\n  \"participant\": [\n    {\n      \"type\": [\n        {\n          \"coding\": [\n            {\n              \"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\",\n              \"code\": \"PPRF\",\n              \"display\": \"primary performer\"\n            }\n          ]\n        }\n      ],\n      \"individual\": {\n        \"reference\": \"Practitioner/{{practitioner_ihs}}\",\n        \"display\": \"dr. Budi Setiawan\"\n      }\n    }\n  ],\n  \"period\": {\n    \"start\": \"{{$isoTimestamp}}\"\n  },\n  \"location\": [\n    {\n      \"location\": {\n        \"reference\": \"Location/{{location_id}}\",\n        \"display\": \"Ruang Poli Umum\"\n      },\n      \"status\": \"active\"\n    }\n  ],\n  \"statusHistory\": [\n    {\n      \"status\": \"arrived\",\n      \"period\": {\n        \"start\": \"{{$isoTimestamp}}\"\n      }\n    }\n  ],\n  \"serviceProvider\": {\n    \"reference\": \"Organization/{{organization_id}}\"\n  }\n}"
+				},
+				"url": {
+					"raw": "{{fhir_url}}/Encounter",
+					"host": [
+						"{{fhir_url}}"
+					],
+					"path": [
+						"Encounter"
+					]
+				},
+				"description": "Mendaftarkan kunjungan pasien rawat jalan baru (status: arrived, class: AMB) ke Fasyankes dengan menyertakan detail referensi Pasien, Dokter, dan Lokasi ruangan."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "auth_url",
+			"value": "https://api-satusehat-stg.dto.kemkes.go.id/oauth2/v1",
+			"type": "string"
+		},
+		{
+			"key": "fhir_url",
+			"value": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1",
+			"type": "string"
+		},
+		{
+			"key": "client_id",
+			"value": "isi_client_id_sandbox_anda",
+			"type": "string"
+		},
+		{
+			"key": "client_secret",
+			"value": "isi_client_secret_sandbox_anda",
+			"type": "string"
+		},
+		{
+			"key": "organization_id",
+			"value": "10000004",
+			"type": "string"
+		},
+		{
+			"key": "patient_nik",
+			"value": "100000000000001",
+			"type": "string"
+		},
+		{
+			"key": "practitioner_nik",
+			"value": "100000000000002",
+			"type": "string"
+		}
+	]
+}
