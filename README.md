@@ -116,4 +116,3 @@ Registrasi kunjungan pasien dengan melampirkan referensi data dari langkah-langk
 - `period.start` & `statusHistory.period.start` -> Diisi timestamp ISO 8601 UTC+0 real-time saat transaksi dikirimkan.
 
 ---
-*Dibuat dengan dedikasi penuh untuk **Bang Jan**.* 🏥🚀
