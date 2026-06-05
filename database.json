@@ -1,0 +1,1086 @@
+{
+  "mockMode": true,
+  "clientId": "",
+  "clientSecret": "",
+  "orgId": "10000004",
+  "authUrl": "https://api-satusehat-stg.dto.kemkes.go.id/oauth2/v1",
+  "fhirUrl": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1",
+  "accessToken": "gv2lUNpCEG9oAPLhkQvVOFtdjyNL",
+  "tokenExpires": 1780662253737,
+  "patientNik": "100000000000001",
+  "patientIhs": "P20395977056",
+  "patientData": {
+    "resourceType": "Bundle",
+    "type": "searchset",
+    "total": 1,
+    "entry": [
+      {
+        "fullUrl": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient/100000000000001",
+        "resource": {
+          "resourceType": "Patient",
+          "id": "100000000000001",
+          "active": true,
+          "name": [
+            {
+              "use": "official",
+              "text": "Pasien Dummy SATUSEHAT"
+            }
+          ],
+          "gender": "male",
+          "birthDate": "1995-08-17",
+          "identifier": [
+            {
+              "system": "https://fhir.kemkes.go.id/id/nik",
+              "value": "100000000000001"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "practitionerNik": "100000000000002",
+  "practitionerIhs": "100009880728",
+  "practitionerData": {
+    "resourceType": "Bundle",
+    "type": "searchset",
+    "total": 1,
+    "entry": [
+      {
+        "fullUrl": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Practitioner/100000000000002",
+        "resource": {
+          "resourceType": "Practitioner",
+          "id": "100000000000002",
+          "active": true,
+          "name": [
+            {
+              "use": "official",
+              "text": "dr. Budi Setiawan (Dummy Practitioner)"
+            }
+          ],
+          "gender": "male",
+          "identifier": [
+            {
+              "system": "https://fhir.kemkes.go.id/id/nik",
+              "value": "100000000000002"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "locationId": "46198dba-aa47-419a-879c-1e2585ff9960",
+  "locationData": {
+    "resourceType": "Location",
+    "id": "L-mock-96262",
+    "status": "active",
+    "name": "Ruang Poli Umum",
+    "description": "Ruangan Poliklinik Pelayanan Umum Fasyankes",
+    "mode": "instance",
+    "identifier": [
+      {
+        "system": "http://sys-ids.kemkes.go.id/location/10000004",
+        "value": "Poliklinik-Umum-001"
+      }
+    ],
+    "type": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "code": "R",
+            "display": "Room"
+          }
+        ]
+      }
+    ],
+    "physicalType": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+          "code": "ro",
+          "display": "Room"
+        }
+      ]
+    },
+    "managingOrganization": {
+      "reference": "Organization/10000004"
+    }
+  },
+  "encounterId": "8ef01d6c-ee0d-4a3c-82c2-30c005db74a8",
+  "encounterData": {
+    "resourceType": "Encounter",
+    "id": "E-mock-980130",
+    "status": "arrived",
+    "class": {
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+      "code": "AMB",
+      "display": "ambulatory"
+    },
+    "subject": {
+      "reference": "Patient/100000000000001",
+      "display": "Pasien Dummy SATUSEHAT"
+    },
+    "participant": [
+      {
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+                "code": "PPRF",
+                "display": "primary performer"
+              }
+            ]
+          }
+        ],
+        "individual": {
+          "reference": "Practitioner/100000000000002",
+          "display": "dr. Budi Setiawan"
+        }
+      }
+    ],
+    "period": {
+      "start": "2026-06-05T08:19:02.631Z"
+    },
+    "location": [
+      {
+        "location": {
+          "reference": "Location/L-mock-96262",
+          "display": "Ruang Poli Umum"
+        },
+        "status": "active"
+      }
+    ],
+    "statusHistory": [
+      {
+        "status": "arrived",
+        "period": {
+          "start": "2026-06-05T08:19:02.631Z"
+        }
+      }
+    ],
+    "serviceProvider": {
+      "reference": "Organization/10000004"
+    }
+  },
+  "logs": [
+    {
+      "timestamp": "2026-06-05T08:24:16.399Z",
+      "action": "Run Full Registration Flow",
+      "type": "response",
+      "requestPayload": {
+        "patientNik": "1000000000000001",
+        "practitionerNik": "7209061211900001"
+      },
+      "responsePayload": {
+        "mode": "real",
+        "patient_id": "P20395977056",
+        "practitioner_id": "100009880728",
+        "location_id": "46198dba-aa47-419a-879c-1e2585ff9960",
+        "service_provider_id": "54c5b7a4-bab5-4c0c-99b2-66d076a3abb1",
+        "encounter_id": "8ef01d6c-ee0d-4a3c-82c2-30c005db74a8",
+        "timestamp": "2026-06-05T08:24:15.986Z",
+        "encounter": {
+          "class": {
+            "code": "AMB",
+            "display": "ambulatory",
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+          },
+          "id": "8ef01d6c-ee0d-4a3c-82c2-30c005db74a8",
+          "identifier": [
+            {
+              "system": "http://sys-ids.kemkes.go.id/encounter/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1",
+              "value": "ENC-1780647855986"
+            }
+          ],
+          "location": [
+            {
+              "location": {
+                "reference": "Location/46198dba-aa47-419a-879c-1e2585ff9960"
+              }
+            }
+          ],
+          "meta": {
+            "lastUpdated": "2026-06-05T08:24:16.288225+00:00",
+            "versionId": "MTc4MDY0Nzg1NjI4ODIyNTAwMA"
+          },
+          "participant": [
+            {
+              "individual": {
+                "reference": "Practitioner/100009880728"
+              }
+            }
+          ],
+          "period": {
+            "start": "2026-06-05T08:24:15.986Z"
+          },
+          "resourceType": "Encounter",
+          "serviceProvider": {
+            "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+          },
+          "status": "arrived",
+          "statusHistory": [
+            {
+              "period": {
+                "start": "2026-06-05T08:24:15.986Z"
+              },
+              "status": "arrived"
+            }
+          ],
+          "subject": {
+            "reference": "Patient/P20395977056"
+          }
+        }
+      },
+      "status": 201,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:16.398Z",
+      "action": "Register Encounter (arrived + AMB)",
+      "type": "response",
+      "requestPayload": {
+        "resourceType": "Encounter",
+        "identifier": [
+          {
+            "system": "http://sys-ids.kemkes.go.id/encounter/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1",
+            "value": "ENC-1780647855986"
+          }
+        ],
+        "status": "arrived",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/P20395977056"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/100009880728"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-06-05T08:24:15.986Z"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/46198dba-aa47-419a-879c-1e2585ff9960"
+            }
+          }
+        ],
+        "statusHistory": [
+          {
+            "status": "arrived",
+            "period": {
+              "start": "2026-06-05T08:24:15.986Z"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        }
+      },
+      "responsePayload": {
+        "class": {
+          "code": "AMB",
+          "display": "ambulatory",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+        },
+        "id": "8ef01d6c-ee0d-4a3c-82c2-30c005db74a8",
+        "identifier": [
+          {
+            "system": "http://sys-ids.kemkes.go.id/encounter/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1",
+            "value": "ENC-1780647855986"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "reference": "Location/46198dba-aa47-419a-879c-1e2585ff9960"
+            }
+          }
+        ],
+        "meta": {
+          "lastUpdated": "2026-06-05T08:24:16.288225+00:00",
+          "versionId": "MTc4MDY0Nzg1NjI4ODIyNTAwMA"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/100009880728"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-06-05T08:24:15.986Z"
+        },
+        "resourceType": "Encounter",
+        "serviceProvider": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        },
+        "status": "arrived",
+        "statusHistory": [
+          {
+            "period": {
+              "start": "2026-06-05T08:24:15.986Z"
+            },
+            "status": "arrived"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/P20395977056"
+        }
+      },
+      "status": 201,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.986Z",
+      "action": "Register Encounter (arrived + AMB)",
+      "type": "request",
+      "requestPayload": {
+        "resourceType": "Encounter",
+        "identifier": [
+          {
+            "system": "http://sys-ids.kemkes.go.id/encounter/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1",
+            "value": "ENC-1780647855986"
+          }
+        ],
+        "status": "arrived",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/P20395977056"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/100009880728"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-06-05T08:24:15.986Z"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/46198dba-aa47-419a-879c-1e2585ff9960"
+            }
+          }
+        ],
+        "statusHistory": [
+          {
+            "status": "arrived",
+            "period": {
+              "start": "2026-06-05T08:24:15.986Z"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        }
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.985Z",
+      "action": "Create Location (Poli Umum) - Duplicate Retry",
+      "type": "response",
+      "requestPayload": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Ruang Poli Umum 20260605082415",
+        "description": "Ruang Poli Umum 20260605082415",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro",
+              "display": "Room"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        }
+      },
+      "responsePayload": {
+        "description": "Ruang Poli Umum 20260605082415",
+        "id": "46198dba-aa47-419a-879c-1e2585ff9960",
+        "identifier": [],
+        "managingOrganization": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        },
+        "meta": {
+          "lastUpdated": "2026-06-05T08:24:15.874535+00:00",
+          "versionId": "MTc4MDY0Nzg1NTg3NDUzNTAwMA"
+        },
+        "mode": "instance",
+        "name": "Ruang Poli Umum 20260605082415",
+        "physicalType": {
+          "coding": [
+            {
+              "code": "ro",
+              "display": "Room",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location",
+        "status": "active"
+      },
+      "status": 201,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.578Z",
+      "action": "Create Location (Poli Umum) - Duplicate Retry",
+      "type": "request",
+      "requestPayload": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Ruang Poli Umum 20260605082415",
+        "description": "Ruang Poli Umum 20260605082415",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro",
+              "display": "Room"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        }
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.369Z",
+      "action": "Create Location (Poli Umum)",
+      "type": "request",
+      "requestPayload": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Ruang Poli Umum",
+        "description": "Ruang Poli Umum",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro",
+              "display": "Room"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/54c5b7a4-bab5-4c0c-99b2-66d076a3abb1"
+        }
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.368Z",
+      "action": "Fetch Practitioner (NIK: 7209061211900001)",
+      "type": "response",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|7209061211900001"
+      },
+      "responsePayload": {
+        "id": "100009880728",
+        "resource": {
+          "id": "100009880728",
+          "identifier": [
+            {
+              "system": "https://fhir.kemkes.go.id/id/nik",
+              "value": "7209061211900001"
+            },
+            {
+              "system": "http://sys-ids.kemkes.go.id/practitioner",
+              "value": "81dfcb5d-83b2-400f-bfe7-000e6ad38d85"
+            }
+          ],
+          "meta": {
+            "lastUpdated": "2025-12-19T08:09:41.696225+00:00",
+            "versionId": "MTc2NjEzMTc4MTY5NjIyNTAwMA"
+          },
+          "name": [
+            {
+              "text": "d** Na** Ha**"
+            }
+          ],
+          "resourceType": "Practitioner"
+        }
+      },
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.022Z",
+      "action": "Fetch Practitioner (NIK: 7209061211900001)",
+      "type": "request",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|7209061211900001"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:15.021Z",
+      "action": "Fetch Patient (NIK: 1000000000000001)",
+      "type": "response",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|1000000000000001"
+      },
+      "responsePayload": {
+        "id": "P20395977056",
+        "resource": {
+          "active": true,
+          "id": "P20395977056",
+          "identifier": [
+            {
+              "system": "https://fhir.kemkes.go.id/id/nik",
+              "use": "official",
+              "value": "################"
+            },
+            {
+              "system": "https://fhir.kemkes.go.id/id/ihs-number",
+              "use": "official",
+              "value": "P20395977056"
+            }
+          ],
+          "meta": {
+            "lastUpdated": "2026-06-04T14:38:50.276757+00:00",
+            "profile": [
+              "https://fhir.kemkes.go.id/r4/StructureDefinition/Patient"
+            ],
+            "versionId": "MTc4MDU4MzkzMDI3Njc1NzAwMA"
+          },
+          "name": [
+            {
+              "text": "Su**",
+              "use": "official"
+            }
+          ],
+          "resourceType": "Patient"
+        }
+      },
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:14.739Z",
+      "action": "Fetch Patient (NIK: 1000000000000001)",
+      "type": "request",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|1000000000000001"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:14.738Z",
+      "action": "OAuth2 Authenticate",
+      "type": "response",
+      "requestPayload": {
+        "client_id": "jiaRXXxDWjliHKIJrJ9eFDGf3wjbL4yNNzeiuP0BkmYX3Aoy"
+      },
+      "responsePayload": {
+        "refresh_token_expires_in": "0",
+        "api_product_list": "[api-sandbox]",
+        "api_product_list_json": [
+          "api-sandbox"
+        ],
+        "organization_name": "ihs-prod-1",
+        "developer.email": "akmalmanggala28@gmail.com",
+        "token_type": "BearerToken",
+        "issued_at": "1780647854709",
+        "client_id": "jiaRXXxDWjliHKIJrJ9eFDGf3wjbL4yNNzeiuP0BkmYX3Aoy",
+        "access_token": "gv2lUNpCEG9oAPLhkQvVOFtdjyNL",
+        "application_name": "b49f60f5-593f-4ee1-92b9-2b3fa276582f",
+        "scope": "",
+        "expires_in": "14399",
+        "refresh_count": "0",
+        "status": "approved"
+      },
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:14.347Z",
+      "action": "OAuth2 Authenticate",
+      "type": "request",
+      "requestPayload": {
+        "client_id": "jiaRXXxDWjliHKIJrJ9eFDGf3wjbL4yNNzeiuP0BkmYX3Aoy"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:24:14.345Z",
+      "action": "Run Full Registration Flow",
+      "type": "info",
+      "requestPayload": {
+        "patientNik": "1000000000000001",
+        "practitionerNik": "7209061211900001",
+        "locationName": "Ruang Poli Umum"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.660Z",
+      "action": "Run Full Registration Flow",
+      "type": "response",
+      "requestPayload": {
+        "patientNik": "1000000000000001",
+        "practitionerNik": "7209061211900001"
+      },
+      "responsePayload": {
+        "mode": "mock",
+        "patient_id": "1000000000000001",
+        "practitioner_id": "7209061211900001",
+        "location_id": "mock-location-ruang-poli-umum",
+        "service_provider_id": "10000004",
+        "encounter_id": "mock-encounter-arrived",
+        "timestamp": "2026-06-05T08:23:37.659Z",
+        "encounter": {
+          "id": "mock-encounter-arrived",
+          "status": "arrived",
+          "payload": {
+            "resourceType": "Encounter",
+            "identifier": [
+              {
+                "system": "http://sys-ids.kemkes.go.id/encounter/10000004",
+                "value": "ENC-1780647817659"
+              }
+            ],
+            "status": "arrived",
+            "class": {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+              "code": "AMB",
+              "display": "ambulatory"
+            },
+            "subject": {
+              "reference": "Patient/1000000000000001"
+            },
+            "participant": [
+              {
+                "individual": {
+                  "reference": "Practitioner/7209061211900001"
+                }
+              }
+            ],
+            "period": {
+              "start": "2026-06-05T08:23:37.659Z"
+            },
+            "location": [
+              {
+                "location": {
+                  "reference": "Location/mock-location-ruang-poli-umum"
+                }
+              }
+            ],
+            "statusHistory": [
+              {
+                "status": "arrived",
+                "period": {
+                  "start": "2026-06-05T08:23:37.659Z"
+                }
+              }
+            ],
+            "serviceProvider": {
+              "reference": "Organization/10000004"
+            }
+          },
+          "mock": true
+        }
+      },
+      "status": 201,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.660Z",
+      "action": "Register Encounter (arrived + AMB)",
+      "type": "response",
+      "requestPayload": {
+        "resourceType": "Encounter",
+        "identifier": [
+          {
+            "system": "http://sys-ids.kemkes.go.id/encounter/10000004",
+            "value": "ENC-1780647817659"
+          }
+        ],
+        "status": "arrived",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/1000000000000001"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/7209061211900001"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-06-05T08:23:37.659Z"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/mock-location-ruang-poli-umum"
+            }
+          }
+        ],
+        "statusHistory": [
+          {
+            "status": "arrived",
+            "period": {
+              "start": "2026-06-05T08:23:37.659Z"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/10000004"
+        }
+      },
+      "responsePayload": {
+        "id": "mock-encounter-arrived",
+        "status": "arrived",
+        "payload": {
+          "resourceType": "Encounter",
+          "identifier": [
+            {
+              "system": "http://sys-ids.kemkes.go.id/encounter/10000004",
+              "value": "ENC-1780647817659"
+            }
+          ],
+          "status": "arrived",
+          "class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB",
+            "display": "ambulatory"
+          },
+          "subject": {
+            "reference": "Patient/1000000000000001"
+          },
+          "participant": [
+            {
+              "individual": {
+                "reference": "Practitioner/7209061211900001"
+              }
+            }
+          ],
+          "period": {
+            "start": "2026-06-05T08:23:37.659Z"
+          },
+          "location": [
+            {
+              "location": {
+                "reference": "Location/mock-location-ruang-poli-umum"
+              }
+            }
+          ],
+          "statusHistory": [
+            {
+              "status": "arrived",
+              "period": {
+                "start": "2026-06-05T08:23:37.659Z"
+              }
+            }
+          ],
+          "serviceProvider": {
+            "reference": "Organization/10000004"
+          }
+        },
+        "mock": true
+      },
+      "status": 201,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.659Z",
+      "action": "Register Encounter (arrived + AMB)",
+      "type": "request",
+      "requestPayload": {
+        "resourceType": "Encounter",
+        "identifier": [
+          {
+            "system": "http://sys-ids.kemkes.go.id/encounter/10000004",
+            "value": "ENC-1780647817659"
+          }
+        ],
+        "status": "arrived",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/1000000000000001"
+        },
+        "participant": [
+          {
+            "individual": {
+              "reference": "Practitioner/7209061211900001"
+            }
+          }
+        ],
+        "period": {
+          "start": "2026-06-05T08:23:37.659Z"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "Location/mock-location-ruang-poli-umum"
+            }
+          }
+        ],
+        "statusHistory": [
+          {
+            "status": "arrived",
+            "period": {
+              "start": "2026-06-05T08:23:37.659Z"
+            }
+          }
+        ],
+        "serviceProvider": {
+          "reference": "Organization/10000004"
+        }
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.658Z",
+      "action": "Create Location (Poli Umum)",
+      "type": "response",
+      "requestPayload": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Ruang Poli Umum",
+        "description": "Ruang Poli Umum",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro",
+              "display": "Room"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/10000004"
+        }
+      },
+      "responsePayload": {
+        "id": "mock-location-ruang-poli-umum",
+        "status": "active",
+        "payload": {
+          "resourceType": "Location",
+          "status": "active",
+          "name": "Ruang Poli Umum",
+          "description": "Ruang Poli Umum",
+          "mode": "instance",
+          "physicalType": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                "code": "ro",
+                "display": "Room"
+              }
+            ]
+          },
+          "managingOrganization": {
+            "reference": "Organization/10000004"
+          }
+        },
+        "mock": true
+      },
+      "status": 201,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.657Z",
+      "action": "Create Location (Poli Umum)",
+      "type": "request",
+      "requestPayload": {
+        "resourceType": "Location",
+        "status": "active",
+        "name": "Ruang Poli Umum",
+        "description": "Ruang Poli Umum",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro",
+              "display": "Room"
+            }
+          ]
+        },
+        "managingOrganization": {
+          "reference": "Organization/10000004"
+        }
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.657Z",
+      "action": "Fetch Practitioner (NIK: 7209061211900001)",
+      "type": "response",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|7209061211900001"
+      },
+      "responsePayload": {
+        "id": "7209061211900001",
+        "nik": "7209061211900001",
+        "mock": true
+      },
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.656Z",
+      "action": "Fetch Practitioner (NIK: 7209061211900001)",
+      "type": "request",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|7209061211900001"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.656Z",
+      "action": "Fetch Patient (NIK: 1000000000000001)",
+      "type": "response",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|1000000000000001"
+      },
+      "responsePayload": {
+        "id": "1000000000000001",
+        "nik": "1000000000000001",
+        "mock": true
+      },
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.655Z",
+      "action": "Fetch Patient (NIK: 1000000000000001)",
+      "type": "request",
+      "requestPayload": {
+        "url": "https://api-satusehat-stg.dto.kemkes.go.id/fhir-r4/v1/Patient?identifier=https://fhir.kemkes.go.id/id/nik|1000000000000001"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.654Z",
+      "action": "OAuth2 Authenticate",
+      "type": "response",
+      "requestPayload": {
+        "grant_type": "client_credentials"
+      },
+      "responsePayload": {
+        "access_token": "mock-access-token",
+        "token_type": "Bearer",
+        "mock": true
+      },
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:23:37.652Z",
+      "action": "Run Full Registration Flow",
+      "type": "info",
+      "requestPayload": {
+        "patientNik": "1000000000000001",
+        "practitionerNik": "7209061211900001",
+        "locationName": "Ruang Poli Umum"
+      },
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:19:02.631Z",
+      "action": "Run Full Integration Flow",
+      "type": "response",
+      "requestPayload": null,
+      "responsePayload": "{\n  \"message\": \"Full chain completed successfully!\",\n  \"encounterId\": \"E-mock-980130\"\n}",
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:19:02.626Z",
+      "action": "Run Full Integration Flow",
+      "type": "info",
+      "requestPayload": null,
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:17:49.740Z",
+      "action": "Run Full Integration Flow",
+      "type": "response",
+      "requestPayload": null,
+      "responsePayload": "{\n  \"message\": \"Full chain completed successfully!\",\n  \"encounterId\": \"E-mock-935264\"\n}",
+      "status": 200,
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:17:49.738Z",
+      "action": "Run Full Integration Flow",
+      "type": "info",
+      "requestPayload": null,
+      "responsePayload": null,
+      "status": "pending",
+      "error": null
+    },
+    {
+      "timestamp": "2026-06-05T08:17:43.299Z",
+      "action": "Update Config",
+      "type": "info",
+      "requestPayload": null,
+      "responsePayload": "{\n  \"mockMode\": true,\n  \"orgId\": \"10000004\"\n}",
+      "status": 200,
+      "error": null
+    }
+  ]
+}
