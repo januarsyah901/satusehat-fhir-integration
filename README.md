@@ -1,118 +1,136 @@
-# SATUSEHAT FHIR R4 Integration Hub 🏥✨
+# SATUSEHAT Pendaftaran Pasien
 
-Aplikasi web dashboard integrasi mandiri berstandar **FHIR R4** untuk platform **SATUSEHAT Kementerian Kesehatan RI (Sandbox Environment)**. 
+Backend sederhana untuk mensimulasikan proses pendaftaran kunjungan pasien sesuai tugas:
 
-Sistem ini dirancang untuk memudahkan Fasyankes (Fasilitas Pelayanan Kesehatan) melakukan eksplorasi alur pendaftaran kunjungan pasien (*Encounter*) mulai dari otentikasi hingga registrasi sukses, lengkap dengan antarmuka pengguna (Frontend) premium bertema **Dark Mode & Glassmorphism**, serta eksportir dokumentasi API Postman Collection otomatis.
+1. Mengambil Access Token OAuth2 SATUSEHAT.
+2. Mencari IHS Number pasien berdasarkan NIK.
+3. Mencari IHS Number dokter/practitioner berdasarkan NIK.
+4. Membuat resource `Location`.
+5. Membuat resource `Encounter` dengan status `arrived`, class `AMB`, dan timestamp ISO 8601.
 
----
+## Struktur Folder
 
-## 🚀 Fitur Utama
-1. **Otentikasi Otomatis (OAuth2)**: Melakukan pertukaran kredensial `client_id` & `client_secret` untuk mendapatkan Bearer Token.
-2. **Master Data Search (NIK Lookup)**: Pencarian NIK Pasien (`100000000000001`) & NIK Dokter (`100000000000002`) untuk mendapatkan Nomor IHS (Identifier Health System) secara dinamis.
-3. **Persiapan Lokasi (Location Resource)**: Pembuatan data ruangan Poli Umum yang terikat pada ID Organisasi Fasyankes Anda (`10000004`).
-4. **Registrasi Kunjungan (Encounter Resource)**: Pendaftaran kunjungan pasien (Status: `arrived`, Kelas: `AMB`) lengkap dengan timestamp ISO 8601 UTC+0 secara real-time.
-5. **Interactive Web Dashboard**: Kontrol alur langkah-demi-langkah atau otomatis (1-klik), dilengkapi visualisator request/response JSON secara live dan log terminal sistem.
-6. **Dual Mode (Real & Mock Fallback)**:
-   - **Mode Simulasi (Mock)**: Dapat langsung dijalankan secara instan *out-of-the-box* tanpa kredensial asli untuk melihat visualisasi dan skema payload resmi.
-   - **Mode Live**: Hubungkan langsung ke server asli Sandbox Kemenkes dengan memasukkan kredensial Anda.
+```text
+.
+├── README.md
+├── .env.example
+├── package.json
+├── src/
+│   ├── config.js
+│   ├── satusehatClient.js
+│   └── server.js
+├── postman/
+└── screenshots/
+```
 
----
+## Cara Menjalankan
 
-## 🛠️ Tech Stack & Persyaratan
-- **Backend Core**: Node.js, Express.js, Axios, Cors, Dotenv
-- **Frontend UI**: HTML5, Vanilla CSS (Glassmorphism & Responsive Grids), Vanilla Javascript (ES6+)
-- **Persyaratan Sistem**: Node.js versi 16+ dan npm terinstal pada komputer Anda.
+Salin `.env.example` menjadi `.env`, lalu isi kredensial Sandbox SATUSEHAT.
 
----
-
-## 📦 Panduan Instalasi & Penggunaan
-
-### 1. Inisialisasi Proyek
-Masuk ke direktori proyek dan instal semua dependensi yang diperlukan:
 ```bash
 npm install
-```
-
-### 2. Konfigurasi Environment
-Salin template konfigurasi `.env.example` menjadi `.env`:
-```bash
-cp .env.example .env
-```
-Buka file `.env` dan sesuaikan nilainya:
-- `MOCK_MODE=true` (Ubah menjadi `false` jika Anda ingin mengetes langsung ke API Sandbox SATUSEHAT asli menggunakan kredensial Anda).
-- `SATUSEHAT_CLIENT_ID` & `SATUSEHAT_CLIENT_SECRET` (Isi dengan kredensial sandbox resmi milik Fasyankes Anda).
-
-### 3. Jalankan Aplikasi
-Jalankan server Node.js lokal Anda:
-```bash
 npm start
 ```
-Atau menggunakan script dev:
-```bash
-npm run dev
-```
 
-Server akan aktif pada alamat: **`http://localhost:3000`** 🌐
-Buka browser Anda dan akses tautan di atas untuk masuk ke dashboard premium interaktif.
+Server berjalan di:
 
----
-
-## 🧪 Dokumentasi API (Postman Collection)
-
-Kami telah menyertakan file Postman Collection yang terkonfigurasi secara otomatis dengan script pasca-respon (*Post-Response Scripts*). Script ini secara cerdas akan menangkap data token, nomor IHS, dan ID ruangan yang baru dibuat, lalu menyimpannya ke variabel Postman Globals untuk digunakan langsung pada request berikutnya secara otomatis.
-
-### Cara Menggunakan Postman Collection:
-1. Buka aplikasi **Postman**.
-2. Klik tombol **Import** di pojok kiri atas.
-3. Pilih file **`satusehat_collection.postman_collection.json`** yang berada pada root direktori proyek ini (atau unduh langsung dari tombol "Postman Collection" di Dashboard Web).
-4. Setelah berhasil diimpor, buka bagian **Variables** di dalam koleksi dan sesuaikan:
-   - `client_id` (Masukkan Client ID Anda).
-   - `client_secret` (Masukkan Client Secret Anda).
-5. Klik kanan pada nama Koleksi, lalu pilih **Run Collection** untuk mengeksekusi seluruh rantai API dari langkah 1 sampai 4 secara berurutan, atau jalankan satu-satu sesuai nomor urut request.
-
----
-
-## 📂 Struktur Direktori Proyek
 ```text
-intero/
-├── public/                 # Static Frontend Files
-│   ├── index.html          # Dashboard HTML
-│   ├── style.css           # Premium Styling (Glassmorphism)
-│   ├── app.js              # Interactive UI logic
-│   └── satusehat_collection.postman_collection.json # Unduhan Koleksi Postman
-├── .env                    # Konfigurasi aktif (rahasia)
-├── .env.example            # Template Konfigurasi
-├── package.json            # Node.js manifest & dependencies
-├── server.js               # Node.js Express Backend
-├── satusehat_collection.postman_collection.json # Duplikat Deliverables Postman
-└── README.md               # Dokumentasi Proyek
+http://localhost:3000
 ```
 
----
+## Endpoint
 
-## 🏥 Penjelasan Skema FHIR R4 yang Digunakan
+### 1. Token OAuth2
 
-### 1. Patient & Practitioner Search
-Pencarian dilakukan menggunakan query parameter `identifier` dengan standard system NIK Kemenkes:
-`GET /Patient?identifier=https://fhir.kemkes.go.id/id/nik|100000000000001`
-Respons sukses berupa `Bundle` FHIR R4 yang berisi data subjek lengkap dengan nomor IHS pada bidang `entry[0].resource.id`.
+```http
+GET /auth/token
+```
 
-### 2. Location POST
-Mengirimkan data spasial/ruangan bertipe `Room` dengan mengaitkannya ke Organisasi melalui `managingOrganization.reference`:
-```json
+### 2. Cari IHS Number Pasien
+
+```http
+GET /master/patient/1000000000000001
+```
+
+### 3. Cari IHS Number Dokter
+
+```http
+GET /master/practitioner/7209061211900001
+```
+
+### 4. Buat Location
+
+```http
+POST /locations
+Content-Type: application/json
+
 {
-  "resourceType": "Location",
-  "status": "active",
-  "name": "Ruang Poli Umum",
-  "managingOrganization": { "reference": "Organization/10000004" }
+  "name": "Ruang Poli Umum"
 }
 ```
 
-### 3. Encounter POST
-Registrasi kunjungan pasien dengan melampirkan referensi data dari langkah-langkah sebelumnya:
-- `subject.reference` -> Mereferensikan `Patient/<PATIENT_IHS_ID>`
-- `participant[0].individual.reference` -> Mereferensikan `Practitioner/<PRACTITIONER_IHS_ID>`
-- `location[0].location.reference` -> Mereferensikan `Location/<LOCATION_ID>`
-- `period.start` & `statusHistory.period.start` -> Diisi timestamp ISO 8601 UTC+0 real-time saat transaksi dikirimkan.
+### 5. Buat Encounter Langsung
 
----
+```http
+POST /encounters
+Content-Type: application/json
+
+{
+  "patient_id": "isi_id_pasien",
+  "practitioner_id": "isi_id_dokter",
+  "location_id": "isi_id_location"
+}
+```
+
+### 6. Jalankan Alur Lengkap
+
+Endpoint ini menjalankan langkah 1 sampai 5 secara berurutan.
+
+```http
+POST /registration-flow
+Content-Type: application/json
+
+{
+  "patientNik": "1000000000000001",
+  "practitionerNik": "7209061211900001",
+  "locationName": "Ruang Poli Umum"
+}
+```
+
+Response sukses akan berisi:
+
+```json
+{
+  "mode": "real",
+  "patient_id": "...",
+  "practitioner_id": "...",
+  "location_id": "...",
+  "service_provider_id": "...",
+  "encounter_id": "...",
+  "timestamp": "..."
+}
+```
+
+Screenshot response `201 Created` dari endpoint ini dapat disimpan di folder `screenshots/`.
+
+## Error Handling
+
+Backend sudah menangani error dasar:
+
+- `401`: token tidak valid atau kedaluwarsa.
+- `404`: pasien/dokter berdasarkan NIK tidak ditemukan.
+- `500`: error lain dari server atau SATUSEHAT.
+
+## Deliverables Tugas
+
+- Source code: folder proyek ini.
+- Dokumentasi API: export Postman/Bruno/Insomnia collection dari endpoint di atas.
+- Screenshot bukti berhasil: response `201 Created` yang menampilkan `encounter_id`.
+
+## Catatan Data Dummy dan Sandbox
+
+NIK dokter `1000000000000002` dari slide tidak ditemukan di Sandbox SATUSEHAT saat diuji. Untuk request real, proyek ini memakai NIK dokter dummy resmi SATUSEHAT `7209061211900001`.
+
+Field `Location.identifier` sengaja tidak dikirim karena Sandbox menolak namespace `http://sys-ids.kemkes.go.id/location/10000004` dengan error `RuleNumber: 10447`. Tanpa field tersebut, SATUSEHAT tetap membuat resource `Location` dan mengembalikan `Location_ID`.
+
+Jika POST `Encounter` mengembalikan error `wrong organization ID provided by serviceProvider`, isi `SATUSEHAT_SERVICE_PROVIDER_ID` di `.env` dengan Organization ID yang benar dari portal SATUSEHAT untuk pasangan `client_id` dan `client_secret` yang digunakan.

@@ -1,25 +1,18 @@
 {
-  "name": "satusehat-integration",
+  "name": "satusehat-pendaftaran-pasien",
   "version": "1.0.0",
-  "description": "SATUSEHAT FHIR R4 Integration with Premium Web UI",
-  "main": "server.js",
+  "description": "Backend sederhana untuk simulasi pendaftaran kunjungan pasien SATUSEHAT.",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
   },
-  "keywords": [
-    "satusehat",
-    "fhir",
-    "kemenkes",
-    "oauth2",
-    "encounter"
-  ],
-  "author": "Antigravity for Bang Jan",
-  "license": "MIT",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
   "dependencies": {
-    "axios": "^1.6.8",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2"
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
   }
 }
