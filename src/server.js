@@ -1,4 +1,5 @@
 const express = require("express");
+const db = require("./db");
 const { config, validateConfig } = require("./config");
 const {
   getAccessToken,
@@ -33,14 +34,20 @@ app.get("/", (req, res) => {
     app: "SATUSEHAT Pendaftaran Pasien",
     mode: config.mockMode ? "mock" : "real",
     endpoints: [
+      "GET /",
       "GET /auth/token",
       "GET /master/patient/:nik",
       "GET /master/practitioner/:nik",
       "POST /locations",
       "POST /encounters",
       "POST /registration-flow",
+      "GET /database/state"
     ],
   });
+});
+
+app.get("/database/state", (req, res) => {
+  res.json(db.getState());
 });
 
 app.get("/auth/token", async (req, res, next) => {
@@ -116,4 +123,5 @@ app.use((error, req, res, next) => {
 app.listen(config.port, () => {
   console.log(`Server berjalan di http://localhost:${config.port}`);
   console.log(`Mode: ${config.mockMode ? "mock" : "real"}`);
+  console.log(`Database: Persistent database.json file enabled`);
 });
